@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0, viewport-fit=cover">
+    <title>HTML5 Asoslari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Base styles */
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+        
+        :root {
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f9fafb;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #e2e8f0;
+            background-color: var(--darker);
+        }
+        
+        /* Typography */
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.75rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        
+        @media (min-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.75rem; }
+        }
+        
+        /* Viewport fixes */
+        @media (max-width: 460px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .flex {
+                padding: 0.5rem;
+            }
+            
+            .prose {
+                padding: 0 0.5rem;
+            }
+            
+            pre, code {
+                font-size: 0.8rem;
+                line-height: 1.4;
+            }
+            
+            table {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Layout */
+        .flex {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        @media (min-width: 768px) {
+            .flex {
+                flex-direction: row;
+            }
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 100%;
+            max-height: 50vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        @media (min-width: 768px) {
+            .sidebar {
+                width: 16rem;
+                max-height: calc(100vh - 2rem);
+                position: sticky;
+                top: 1rem;
+            }
+        }
+        
+        /* Main content */
+        .content {
+            flex: 1;
+            width: 100%;
+            padding: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .content {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Code blocks */
+        pre {
+            background-color: var(--gray-800);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin: 1.25rem 0;
+        }
+        
+        code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.875em;
+            color: #e2e8f0;
+        }
+        
+        /* Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-700);
+        }
+        
+        /* Buttons and links */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-light);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .btn-back:hover {
+            color: var(--primary);
+        }
+        
+        /* Cards and containers */
+        .card {
+            background-color: var(--gray-800);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Responsive images */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Utility classes */
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-8 { margin-top: 2rem; }
+        .text-lg { font-size: 1.125rem; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+<div class="flex flex-col lg:flex-row gap-6 min-h-screen p-4 max-w-[1400px] mx-auto">
+    <!-- Navigation Sidebar -->
+    <!-- Sidebar - Fixed width on large screens -->
+    <div class="fixed lg:static w-full lg:w-72 xl:w-80 flex-shrink-0 bg-gray-800 rounded-lg p-4 h-[calc(100vh-2rem)] lg:h-fit overflow-y-auto z-20" style="max-height: 100vh;">
+        <div class="mb-6">
+            <a href="../index.html#kurslar" class="flex items-center text-purple-400 hover:text-purple-300 mb-4 transition-colors">
+                <i class="fas fa-arrow-left mr-2"></i>
+                <span class="font-bold">Ortga qaytish</span>
+            </a>
+            <h2 class="text-xl font-bold text-purple-400 mb-4">HTML5 Asoslari</h2>
+            <div class="space-y-2 max-h-[80vh] overflow-y-auto pr-2 sidebar">
+                <a href="#" data-section="kirish" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors active-section">1. HTML: Kirish</a>
+                <a href="#" data-section="tahrirlovchilar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">2. HTML tahrirlovchi dasturlar</a>
+                <a href="#" data-section="boshlangich" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">3. HTML boshlang'ich</a>
+                <a href="#" data-section="element" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">4. HTML element</a>
+                <a href="#" data-section="atribut" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">5. HTML atribut</a>
+                <a href="#" data-section="headerlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">6. HTML headerlar</a>
+                <a href="#" data-section="paragraflar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">7. HTML paragraflari</a>
+                <a href="#" data-section="stil" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">8. HTMLda "style"lar</a>
+                <a href="#" data-section="text-formatlash" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">9. HTML textlarni formatlash</a>
+                <a href="#" data-section="iqtibos" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">10. HTML iqtibos elementlari</a>
+                <a href="#" data-section="sharxlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">11. HTML da comment (sharxlar)</a>
+                <a href="#" data-section="ranglar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">12. HTML ranglari</a>
+                <a href="#" data-section="rgb" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">13. HTML RGB, RGBA, HEX</a>
+                <a href="#" data-section="css-usullari" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">14. HTMLda CSSni qo'llash usullari</a>
+                <a href="#" data-section="havolalar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">15. HTML havolalar</a>
+                <a href="#" data-section="rasmlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">16. HTML da rasmlar</a>
+                <a href="#" data-section="orqa-fon" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">17. HTML orqa fon rasmlari</a>
+                <a href="#" data-section="picture" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">18. HTML &lt;picture&gt; Elementi</a>
+                <a href="#" data-section="jadval" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">19. HTMLda jadvallar</a>
+                <a href="#" data-section="listlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">20. HTML Listlar</a>
+                <a href="#" data-section="blok-elementlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">21. HTML blok va chiziqli elementlar</a>
+                <a href="#" data-section="class" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">22. HTMLda class atributi</a>
+                <a href="#" data-section="id" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">23. HTML id Attributi</a>
+                <a href="#" data-section="iframe" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">24. HTML Iframe</a>
+                <a href="#" data-section="javascript" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">25. HTMLda JavaScript</a>
+                <a href="#" data-section="head" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">26. HTML - Head Elementi</a>
+                <a href="#" data-section="code" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">27. HTML Computer Code Elementlari</a>
+                <a href="#" data-section="entities" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">28. HTML entities</a>
+                <a href="#" data-section="belgilar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">29. HTML belgilar</a>
+                <a href="#" data-section="emojilar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">30. HTML emojilari</a>
+                <a href="#" data-section="form-attr" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">31. HTML Form Attributes</a>
+                <a href="#" data-section="formlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">32. HTML Forms</a>
+                <a href="#" data-section="form-elementlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">33. HTML Form Elements</a>
+                <a href="#" data-section="input-turlari" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">34. HTML Input Type</a>
+                <a href="#" data-section="input-atribut" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">35. HTML input atributlari</a>
+                <a href="#formlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">32. HTML Forms</a>
+                <a href="#form-elementlar" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">33. HTML Form Elements</a>
+                <a href="#input-turlari" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">34. HTML Input Type</a>
+                <a href="#input-atribut" class="block px-4 py-2 hover:bg-gray-700 rounded transition-colors">35. HTML input atributlari</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content - Takes remaining space -->
+    <div class="flex-1 bg-gray-800 rounded-lg p-4 sm:p-6 overflow-hidden flex flex-col">
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between mb-6 bg-gray-700/50 p-3 rounded-lg">
+            <button id="prev-lesson" class="px-4 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg transition-colors flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Oldingi dars
+            </button>
+            <button id="next-lesson" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-lg transition-colors flex items-center">
+                Keyingi dars <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+        
+        <!-- Course Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent mb-2">HTML5 Asoslari</h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">HTML5 asoslarini o'rganish uchun to'liq qo'llanma</p>
+            <div class="w-20 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Sections will be loaded here dynamically -->
+        <div id="content-area">
+            <!-- Default content that shows when no section is selected -->
+            <div class="bg-gray-700/30 rounded-xl p-8 text-center">
+                <div class="max-w-md mx-auto">
+                    <div class="w-20 h-20 bg-purple-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-book-open text-3xl text-purple-400"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white mb-3">Darsni tanlang</h2>
+                    <p class="text-gray-400 mb-6">Chapdagi ro'yxatdan darsni tanlang yoki quyidagi tugma orqali birinchi darsni boshlang</p>
+                    <button onclick="loadSection('kirish')" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-medium rounded-lg hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">
+                        <i class="fas fa-play mr-2"></i> Darsni boshlash
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Kirish -->
+        <section id="kirish" class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="text-sm font-medium text-purple-400 bg-purple-900/30 px-3 py-1 rounded-full">Dars 1</span>
+                    <h1 class="text-3xl font-bold text-white mt-2">HTML: Kirish</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.location.href='#tahrirlovchilar'" class="hidden md:flex items-center px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors">
+                        Keyingi dars <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="prose prose-invert max-w-none">
+                <p class="text-lg mb-4">
+                    HTML bu veb sahifalarni yaratish uchun ishlatiladigan standart gipermatnli belgilash tili.
+                </p>
+                
+                <div class="bg-purple-900 bg-opacity-30 border-l-4 border-purple-500 p-4 mb-6">
+                    <p class="italic">
+                        HTML ni dasturlash tili deb tan olishmaydi. Bizga farqi yo'q bu dasturlash tilimi yo'qmi. Eng asosiysi uni o'rganishimiz kerak.
+                    </p>
+                </div>
+                
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML o'zi nima?</h2>
+                <p class="mb-4">
+                    HTML so'zini inglizcha qisqartma bo'lib, <strong>H</strong>yper<strong>T</strong>ext <strong>M</strong>arkup <strong>L</strong>anguage so'zining qisqa ko'rinishi.
+                </p>
+                
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li>HTML - veb sahifalarni yaratish uchun ishlatiladigan standart gipermatnli belgilash tili.</li>
+                    <li>HTML - veb sahifaning strukturasini tasvirlovchi hujjat.</li>
+                    <li>HTML - hujjatlar bir necha elementlardan tashkil topgan bo'ladi.</li>
+                    <li>HTML - elementlar brauzerlarga kontentni (veb sahifadagi ma'lumotlarni) qanday ko'rsatishni tushuntiradi.</li>
+                    <li>HTML - elementlar web sahifadagi kontentlarni "head (bosh qism)", "body (tana qism)", "link (boshqa web sahifaga giper-yo'llanma)" kabi guruhlarga ajratadi.</li>
+                </ul>
+                
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML hujjat namuna</h2>
+                
+                <div class="bg-gray-700 p-4 rounded-lg mb-6">
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;Web Sahifa Sarlavhasi&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Birinchi o'lchamdagi sarlavha&lt;/h1&gt;
+        &lt;p&gt;Paragraf.&lt;/p&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                
+                <h3 class="text-xl font-bold mt-6 mb-3">Barchasi haqida batafsil</h3>
+                <p class="mb-4">
+                    Na'munani tushunamiz va qarab chiqamiz.
+                </p>
+                
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li><code>&lt;!DOCTYPE html&gt;</code> - bu hujjat HTML5 da yozilganini bildiradi. Ya'ni HTML5 da yozilgan hujjat ekanligini bildiradi.</li>
+                    <li><code>&lt;html&gt;</code> - HTML hujjatning eng asosiy (root) elementi hisoblanadi.</li>
+                    <li><code>&lt;head&gt;</code> - web sahifa haqida meta-ma'lumotlarni saqlovchi element. Meta ma'lumotlar haqida keyingi darslarda gaplashamiz.</li>
+                    <li><code>&lt;title&gt;</code> - web sahifaning nomini saqlovchi element (brauzerda ochilgan har bir oynaning sarlavhalar qatorida ochilgan sahifa nomi ko'rinadi bu o'sha nom).</li>
+                    <li><code>&lt;body&gt;</code> - web sahifaning tana (body) qismidagi foydalanuvchilarga ko'rinadigan sarlavha, paragraflar, rasmlar, giper-yo'llanmalar(hyperlink), jadvallar, ro'yxatlar kabi kontentni saqlovchi element.</li>
+                    <li><code>&lt;h1&gt;</code> - eng katta o'lchamdagi sarlavha elementi.</li>
+                    <li><code>&lt;p&gt;</code> - paragraf elementi.</li>
+                </ul>
+                
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML elementi nima?</h2>
+                <p class="mb-4">
+                    HTML element web sahifani tavsiflovchi maxsus belgili struktura bo'lib, boshlovchi teg yoki kalit so'z (start tag), kontent va yakunlovchi tegdan (end tag) iborat.
+                </p>
+                
+                <div class="bg-gray-700 p-4 rounded-lg mb-6">
+                    <pre><code class="language-html">&lt;teg_nomi&gt;Kontent&lt;/teg_nomi&gt;</code></pre>
+                </div>
+                
+                <p class="mb-4">
+                    HTML element boshlovchi tegdan boshlab, yakunlovchi teggacha bo'lgan barcha narsani o'z ichiga oladi va bu uning kontenti hisoblanadi.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">HTML kod:</h4>
+                        <pre><code class="language-html">&lt;h1&gt;Birinchi o'lchamdagi sarlavha&lt;/h1&gt;
+&lt;p&gt;Paragraf.&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Natija:</h4>
+                        <div class="p-2 bg-white text-gray-900 rounded">
+                            <h1 class="text-2xl font-bold">Birinchi o'lchamdagi sarlavha</h1>
+                            <p>Paragraf.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-bold mt-6 mb-3">Elementlar tarkibi</h3>
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full bg-gray-700 rounded-lg overflow-hidden">
+                        <thead class="bg-gray-600">
+                            <tr>
+                                <th class="px-4 py-2 text-left">Boshlovchi teg</th>
+                                <th class="px-4 py-2 text-left">Kontent</th>
+                                <th class="px-4 py-2 text-left">Yakunlovchi teg</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-600">
+                            <tr>
+                                <td class="px-4 py-2"><code>&lt;p&gt;</code></td>
+                                <td class="px-4 py-2">Paragraf kontenti</td>
+                                <td class="px-4 py-2"><code>&lt;/p&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2"><code>&lt;h1&gt;</code></td>
+                                <td class="px-4 py-2">Sarlavha</td>
+                                <td class="px-4 py-2"><code>&lt;/h1&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2"><code>&lt;br&gt;</code></td>
+                                <td class="px-4 py-2">Kontenti yo'q element</td>
+                                <td class="px-4 py-2">Yakunlovchi tegi yo'q</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-blue-900 bg-opacity-30 border-l-4 border-blue-500 p-4 mb-6">
+                    <p class="italic">
+                        <strong>ESLATMA:</strong> Ba'zi HTML elementlarning kontenti va yakunlovchi tegi bo'lmaydi, masalan <code>&lt;br&gt;</code> elementi (sahifada yangi qatorga o'tish uchun). Bunday elementlar bo'sh elementlar deb ataladi.
+                    </p>
+                </div>
+                
+                <p class="mb-6">
+                    Bular namuna edi. Hali taglar ancha va ularni darslar davomida barchasini ko'rib chiqamiz.
+                </p>
+                
+                <h2 class="text-2xl font-bold mt-8 mb-4">Web brauzerlar</h2>
+                <p class="mb-4">
+                    Web brauzerlar (Chrome, Safari, Firefox, Edge, Opera) HTML hujjatlarni o'qib, ulardagi ma'lumotni foydalanuvchiga to'g'rilab ko'rsatuvchi maxsus dasturlardir.
+                </p>
+                
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML sahifa strukturasi</h2>
+                <div class="bg-gray-700 p-4 rounded-lg mb-6">
+                    <img src="https://www.w3schools.com/html/img_notepad.png" alt="HTML sahifa strukturasi" class="rounded-lg w-full h-auto">
+                </div>
+                
+                <div class="bg-yellow-900 bg-opacity-30 border-l-4 border-yellow-500 p-4 mt-8">
+                    <p class="italic">
+                        <strong>ESLATMA:</strong> Brauzerda faqatgina <code>&lt;body&gt;</code> tegi ichidagi kontent ko'rinadi.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Test Button -->
+            <div class="mt-12 pt-6 border-t border-gray-700 text-center">
+                <button class="px-8 py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/30 flex items-center mx-auto group">
+                    <i class="fas fa-tasks mr-3 text-lg"></i>
+                    <span class="relative">
+                        Testni boshlash
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                    </span>
+                    <i class="fas fa-arrow-right ml-3 opacity-0 group-hover:opacity-100 group-hover:ml-4 transition-all duration-300"></i>
+                </button>
+                <p class="text-sm text-gray-400 mt-3">Ushbu dars bo'yicha bilimingizni sinab ko'ring</p>
+            </div>
+        </section>
+
+        <!-- Tahrirlovchilar -->
+        <section id="tahrirlovchilar" class="mb-12 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-gray-700">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="text-sm font-medium text-blue-400 bg-blue-900/30 px-3 py-1 rounded-full">Dars 2</span>
+                    <h1 class="text-3xl font-bold text-white mt-2">HTML Tahrirlovchi Dasturlar</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.location.href='#kirish'" class="flex items-center px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Oldingi
+                    </button>
+                    <button onclick="window.location.href='#boshlangich'" class="flex items-center px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors">
+                        Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="prose prose-invert max-w-none">
+                <p class="text-lg mb-4">
+                    Editor degani tahrirlovchi degani. Editor dasturiy ta'minot bo'lib u HTML kodlarni yozish va chiroyli qilib ko'rsatish uchun kerak.
+                </p>
+                
+                <p class="mb-6">
+                    Shuning bilan chiroyli ko'rsatilgan kodlarni o'qib tushunish dasturchi uchun oson. HTML tahrirlovchi dasturlar dasturchi mutaxassislarning eng asosiy ish qurolidir. HTML tahrirlovchi sifatida eng oddiy dasturlardan foydalanish mumkinligi dasturchilarga ancha katta qulaylikdir.
+                </p>
+                
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML ni Notepad yoki TextEdit yordamida o'rganamiz</h2>
+                
+                <p class="mb-4">
+                    Web sahifalarni yaratish uchun boshqa ko'p funksiyali murakkab tahrirlovchilardan foydalanish mumkin. Ammo, o'rganish maqsadida oddiyroq Notepad (Windows) va TextEdit (Mac) kabi tahrirlovchilardan foydalanish mumkin.
+                </p>
+                
+                <p class="mb-6">
+                    HTML editorlari judayam ko'p. Hatta online editorlar ham mavjud. O'zingiz Google amakidan so'rab ko'ring.
+                </p>
+                
+                <div class="bg-blue-900 bg-opacity-30 border-l-4 border-blue-500 p-4 mb-6">
+                    <p class="font-medium text-blue-300 mb-2">Quyidagi qadamma-qadam yo'riqnomadan foydalangan holda o'zingizning birinchi web sahifangizni yarating.</p>
+                </div>
+                
+                <h3 class="text-xl font-bold mt-8 mb-4">1-qadam: Tahrirlovchi dasturni ishga tushiring</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3">Windows uchun:</h4>
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Start oynasini oching (ekrandagi chap pastki burchakdagi Windows ikonkasi)</li>
+                            <li>Qidiruvga <code>Notepad</code> so'zini yozing</li>
+                            <li>Notepad dasturini ishga tushiring</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3">MacOS uchun:</h4>
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Finder > Applications > TextEdit manziliga boring</li>
+                            <li>TextEdit dasturini ishga tushiring</li>
+                            <li>TextEdit > Preferences > Format bo'limiga o'ting</li>
+                            <li>"Plain Text" ni tanlang</li>
+                            <li>"Open and Save" bo'limidan "Display HTML files as HTML code instead of formatted text" ni yoqing</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-bold mt-8 mb-4">2-qadam: HTML kod yozamiz</h3>
+                <p class="mb-4">Quyidagi kodni yozing yoki ko'chirib oling:</p>
+                
+                <div class="bg-gray-700 p-4 rounded-lg mb-6">
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Web Sahifa Sarlavhasi&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Birinchi o'lchamdagi sarlavha&lt;/h1&gt;
+    &lt;p&gt;Paragraf.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                
+                <h3 class="text-xl font-bold mt-8 mb-4">3-qadam: HTML sahifani saqlaymiz</h3>
+                <ol class="list-decimal pl-5 space-y-2 mb-6">
+                    <li>Notepad/TextEdit menyusidan <strong>File > Save as</strong> ni tanlang</li>
+                    <li>Faylga <code>index.html</code> deb nom bering</li>
+                    <li>Saqlash turini <strong>UTF-8</strong> enkodingda tanlang</li>
+                    <li>Saqlash tugmasini bosing</li>
+                </ol>
+                
+                <div class="bg-yellow-900 bg-opacity-30 border-l-4 border-yellow-500 p-4 mb-6">
+                    <p class="italic">
+                        <strong>ESLATMA:</strong> Faylning kengaytmasini <code>.html</code> yoki <code>.htm</code> deb saqlash mumkin, ular orasida farq yo'q, istalganini tanlashingiz mumkin.
+                    </p>
+                </div>
+                
+                <h3 class="text-xl font-bold mt-8 mb-4">4-qadam: HTML sahifani brauzerda ochamiz</h3>
+                <p class="mb-4">Saqlangan HTML fayl ustiga ikki marta bosib brauzerda oching. Natija quyidagicha bo'ladi:</p>
+                
+                <div class="bg-white p-4 rounded-lg mb-6">
+                    <h1 class="text-2xl font-bold mb-2">Birinchi o'lchamdagi sarlavha</h1>
+                    <p>Paragraf.</p>
+                </div>
+                
+                <div class="bg-purple-900/30 border-l-4 border-purple-500 p-4 mt-8 rounded-r-lg">
+                    <div class="flex">
+                        <div class="flex-shrink-0 text-purple-400 mt-0.5">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-gray-200">
+                                HTML editorlar juda ko'p. Ulardan xohlaganingizni ishlatsangiz bo'ladi. Undan tashqari online editorlar ham mavjud va ularning ko'pchiligi bepul.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation buttons at the bottom -->
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t border-gray-700">
+                <button onclick="window.location.href='#tahrirlovchilar'" class="flex items-center justify-center px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Oldingi dars
+                </button>
+                <button onclick="window.location.href='#element'" class="flex items-center justify-center px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                    Keyingi dars <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            
+            <!-- Test Button -->
+            <div class="mt-12 pt-6 border-t border-gray-700 text-center">
+                <button class="px-8 py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/30 flex items-center mx-auto group">
+                    <i class="fas fa-tasks mr-3 text-lg"></i>
+                    <span class="relative">
+                        Testni boshlash
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                    </span>
+                    <i class="fas fa-arrow-right ml-3 opacity-0 group-hover:opacity-100 group-hover:ml-4 transition-all duration-300"></i>
+                </button>
+                <p class="text-sm text-gray-400 mt-3">Ushbu dars bo'yicha bilimingizni sinab ko'ring</p>
+            </div>
+        </section>
+
+        <!-- Boshlang'ich -->
+        <section id="boshlangich" class="mb-12 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-gray-700">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="text-sm font-medium text-blue-400 bg-blue-900/30 px-3 py-1 rounded-full">Dars 3</span>
+                    <h1 class="text-3xl font-bold text-white mt-2">HTML Boshlang'ich</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.location.href='#tahrirlovchilar'" class="flex items-center px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Oldingi
+                    </button>
+                    <button onclick="window.location.href='#element'" class="flex items-center px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors">
+                        Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="prose prose-invert max-w-none">
+                <p class="text-lg mb-6">
+                    Ushbu darsda biz ba'zi asosiy HTML misollarini ko'rib chiqamiz. Agar siz hali o'rganmagan teglardan foydalansak, tashvishlanmang, ularni ham keyinroq batafsil o'rganamiz.
+                </p>
+                
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML hujjatlari</h2>
+                <p class="mb-4">
+                    Barcha HTML hujjatlari hujjat turi deklaratsiyasi bilan boshlanishi kerak: <code>&lt;!DOCTYPE html&gt;</code>.
+                </p>
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li>HTML hujjati <code>&lt;html&gt;</code> tegi bilan boshlanadi va <code>&lt;/html&gt;</code> tegi bilan tugaydi</li>
+                    <li>HTML hujjatining ko'rinadigan qismi <code>&lt;body&gt;</code> va <code>&lt;/body&gt;</code> teglari orasida joylashgan</li>
+                </ul>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Kod:</h4>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;h1&gt;Mening birinchi sarlavham&lt;/h1&gt;
+    &lt;p&gt;Mening birinchi paragrafim.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Natija:</h4>
+                        <div class="p-4 bg-white text-gray-900 rounded">
+                            <h1 class="text-2xl font-bold mb-2">Mening birinchi sarlavham</h1>
+                            <p>Mening birinchi paragrafim.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4"><code>&lt;!DOCTYPE&gt;</code> Deklaratsiyasi</h2>
+                <p class="mb-4">
+                    <code>&lt;!DOCTYPE&gt;</code> deklaratsiyasi hujjat turini anglatadi va brauzerlarga veb-sahifalarni to'g'ri ko'rsatishga yordam beradi.
+                </p>
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li>U faqat bir marta, sahifaning yuqori qismida (har qanday HTML teglaridan oldin) yozilishi kerak</li>
+                    <li><code>&lt;!DOCTYPE&gt;</code> deklaratsiyasi katta-kichik harflarni farq qilmaydi</li>
+                    <li>HTML5 uchun: <code>&lt;!DOCTYPE html&gt;</code></li>
+                </ul>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML Sarlavhalari</h2>
+                <p class="mb-4">
+                    HTML sarlavhalari <code>&lt;h1&gt;</code> dan <code>&lt;h6&gt;</code> gacha bo'lgan teglar bilan belgilanadi.
+                </p>
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li><code>&lt;h1&gt;</code> eng muhim sarlavhani belgilaydi</li>
+                    <li><code>&lt;h6&gt;</code> eng kichik ahamiyatga ega bo'lgan sarlavhani belgilaydi</li>
+                </ul>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Kod:</h4>
+                        <pre><code class="language-html">&lt;h1&gt;Bu sarlavha 1&lt;/h1&gt;
+&lt;h2&gt;Bu sarlavha 2&lt;/h2&gt;
+&lt;h3&gt;Bu sarlavha 3&lt;/h3&gt;
+&lt;h4&gt;Bu sarlavha 4&lt;/h4&gt;
+&lt;h5&gt;Bu sarlavha 5&lt;/h5&gt;
+&lt;h6&gt;Bu sarlavha 6&lt;/h6&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Natija:</h4>
+                        <div class="p-4 bg-white text-gray-900 rounded">
+                            <h1 class="text-2xl font-bold">Bu sarlavha 1</h1>
+                            <h2 class="text-xl font-bold">Bu sarlavha 2</h2>
+                            <h3 class="text-lg font-bold">Bu sarlavha 3</h3>
+                            <h4 class="text-base font-bold">Bu sarlavha 4</h4>
+                            <h5 class="text-sm font-bold">Bu sarlavha 5</h5>
+                            <h6 class="text-xs font-bold">Bu sarlavha 6</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML Paragraflari</h2>
+                <p class="mb-4">
+                    HTML paragraflari <code>&lt;p&gt;</code> tegi bilan yaratiladi.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Kod:</h4>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;p&gt;Bu paragraf.&lt;/p&gt;
+    &lt;p&gt;Bu boshqa paragraf.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Natija:</h4>
+                        <div class="p-4 bg-white text-gray-900 rounded">
+                            <p>Bu paragraf.</p>
+                            <p>Bu boshqa paragraf.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTML Havolalari</h2>
+                <p class="mb-4">
+                    HTML havolalari <code>&lt;a&gt;</code> tegi bilan yaratiladi. Havolaning manzili <code>href</code> atributida ko'rsatiladi.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Kod:</h4>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;a href="https://www.dasturlash.uz"&gt;Bu havola. Bosing!&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Natija:</h4>
+                        <div class="p-4 bg-white text-gray-900 rounded">
+                            <a href="https://www.dasturlash.uz" class="text-blue-600 hover:underline">Bu havola. Bosing!</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">HTMLda Rasmlar</h2>
+                <p class="mb-4">
+                    HTMLda rasm ko'rsatish uchun <code>&lt;img&gt;</code> tegidan foydalaniladi. Ushbu tegda quyidagi atributlar mavjud:
+                </p>
+                
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full bg-gray-700 rounded-lg overflow-hidden">
+                        <thead>
+                            <tr class="bg-gray-600">
+                                <th class="px-4 py-2 text-left">Atribut</th>
+                                <th class="px-4 py-2 text-left">Tavsifi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-600">
+                            <tr>
+                                <td class="px-4 py-2"><code>src</code></td>
+                                <td class="px-4 py-2">Rasm manbai (source) - rasm faylining manzili</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2"><code>alt</code></td>
+                                <td class="px-4 py-2">Alternativ matn - agar rasm yuklanmasa ko'rsatiladigan matn</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2"><code>width</code></td>
+                                <td class="px-4 py-2">Rasmning kengligi (pikselda)</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2"><code>height</code></td>
+                                <td class="px-4 py-2">Rasmning balandligi (pikselda)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-blue-900 bg-opacity-30 border-l-4 border-blue-500 p-4 mb-6">
+                    <p class="font-medium text-blue-300">
+                        <i class="fas fa-lightbulb text-yellow-400 mr-2"></i> <strong>Eslatma:</strong> <code>src</code> so'zi 'source' (manba) so'zidan olingan. <code>alt</code> so'zi 'alternative' (alternativa) so'zidan olingan.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Navigation buttons at the bottom -->
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t border-gray-700">
+                <button onclick="window.location.href='#tahrirlovchilar'" class="flex items-center justify-center px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Oldingi dars
+                </button>
+                <button onclick="window.location.href='#element'" class="flex items-center justify-center px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                    Keyingi dars <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            
+            <!-- Test Button -->
+            <div class="mt-12 pt-6 border-t border-gray-700 text-center">
+                <button class="px-8 py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/30 flex items-center mx-auto group">
+                    <i class="fas fa-tasks mr-3 text-lg"></i>
+                    <span class="relative">
+                        Testni boshlash
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                    </span>
+                    <i class="fas fa-arrow-right ml-3 opacity-0 group-hover:opacity-100 group-hover:ml-4 transition-all duration-300"></i>
+                </button>
+                <p class="text-sm text-gray-400 mt-3">Ushbu dars bo'yicha bilimingizni sinab ko'ring</p>
+            </div>
+        </section>
+
+        <!-- Element -->
+        <section id="element" class="mb-12 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-gray-700">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="text-sm font-medium text-blue-400 bg-blue-900/30 px-3 py-1 rounded-full">Dars 4</span>
+                    <h1 class="text-3xl font-bold text-white mt-2">HTML Elementlari</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.location.href='#boshlangich'" class="flex items-center px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Oldingi
+                    </button>
+                    <button onclick="window.location.href='#atribut'" class="flex items-center px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors">
+                        Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="prose prose-invert max-w-none">
+                <p class="text-lg mb-6">
+                    HTML elementlari biror tagning ochilishi bilan boshlanadi, undan so'ng qiymat kiritiladi va tagning yopilishi bilan yakunlanadi.
+                </p>
+                
+                <div class="bg-gray-700 p-4 rounded-lg mb-6">
+                    <pre class="whitespace-pre-wrap"><code>&lt;TagNomi&gt;yozilishi kerak bo'lgan qiymat&lt;/TagNomi&gt;</code></pre>
+                </div>
+                
+                <p class="mb-6">
+                    Boshlang'ich tegdan yopish tegigacha bo'lgan barcha narsa element deyiladi. Keling buni misollar orqali ko'rib chiqamiz:
+                </p>
+
+                <h3 class="text-2xl font-bold mt-8 mb-4">Namuna</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Kod:</h4>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mening birinchi sarlavham&lt;/h1&gt;
+  &lt;p&gt;Mening birinchi paragrafim.&lt;/p&gt;  
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Natija:</h4>
+                        <div class="p-4 bg-white text-gray-900 rounded">
+                            <h1 class="text-2xl font-bold mb-2">Mening birinchi sarlavham</h1>
+                            <p>Mening birinchi paragrafim.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full bg-gray-700 rounded-lg overflow-hidden">
+                        <thead>
+                            <tr class="bg-gray-600">
+                                <th class="px-4 py-2 text-left">Boshlang'ich teg</th>
+                                <th class="px-4 py-2 text-left">Tarkibi</th>
+                                <th class="px-4 py-2 text-left">Yopish tegi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-600">
+                            <tr>
+                                <td class="px-4 py-2"><code>&lt;h1&gt;</code></td>
+                                <td class="px-4 py-2">Mening birinchi sarlavham</td>
+                                <td class="px-4 py-2"><code>&lt;/h1&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2"><code>&lt;p&gt;</code></td>
+                                <td class="px-4 py-2">Mening birinchi paragrafim</td>
+                                <td class="px-4 py-2"><code>&lt;/p&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2"><code>&lt;br&gt;</code></td>
+                                <td class="px-4 py-2 text-gray-400">Mavjud emas</td>
+                                <td class="px-4 py-2 text-gray-400">Mavjud emas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-yellow-900 bg-opacity-30 border-l-4 border-yellow-500 p-4 mb-6">
+                    <p class="italic">
+                        <strong>ESLATMA:</strong> Ba'zi HTML elementlarning tarkibi bo'lmaydi (<code>&lt;br&gt;</code> elementiga o'xshab). Bu elementlar bo'sh elementlar deb ataladi. Bo'sh elementlarda yopish tegi bo'lmaydi.
+                    </p>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">Ichki HTML elementlari</h2>
+                
+                <p class="mb-4">
+                    HTML elementlari boshqa elementlarni ham o'z ichiga olishi mumkin. Quyidagi misolda 4 ta HTML elementi mavjud (<code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>, <code>&lt;h1&gt;</code> va <code>&lt;p&gt;</code>).
+                </p>
+                
+                <div class="bg-gray-700 p-4 rounded-lg mb-6">
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mening birinchi sarlavham&lt;/h1&gt;
+  &lt;p&gt;Mening birinchi paragrafim.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                
+                <p class="mb-6">
+                    Yuqoridagi misolda <code>&lt;body&gt;</code> elementi hujjat tanasini belgilaydi. U <code>&lt;body&gt;</code> boshlang'ich tagi bilan boshlanib, tugatish tegi <code>&lt;/body&gt;</code> bilan yakunlanadi. Sahifadagi barcha ko'rinuvchi narsalar (elementlar ularning qiymatlari h.k) bodyning ichiga yoziladi.
+                </p>
+
+                <div class="bg-blue-900 bg-opacity-30 border-l-4 border-blue-500 p-4 mb-6">
+                    <p class="font-medium text-blue-300">
+                        <i class="fas fa-info-circle mr-2"></i> <code>&lt;h1&gt;</code> element sarlavhani belgilaydi. Unda <code>&lt;h1&gt;</code> boshlang'ich tagi va tugatish tegi <code>&lt;/h1&gt;</code> mavjud.
+                    </p>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">Yopish teglarini unutmaslik kerak</h2>
+                
+                <p class="mb-4">
+                    Agar siz yopish tegini qoldirib ketsangiz ham, ba'zi HTML elementlari ishlaydi, lekin bu kutilmagan natijalarga olib kelishi mumkin.
+                </p>
+                
+                <div class="bg-red-900 bg-opacity-30 border-l-4 border-red-500 p-4 mb-6">
+                    <p class="font-medium text-red-300">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> Agar tugatish tegini unutib qo'ysangiz, kutilmagan natijalar va xatolar bo'lishi mumkin. Keyin o'tirasiz nimaga bunaqa ishlayapdi deb.
+                    </p>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">Bo'sh HTML elementlari</h2>
+                
+                <p class="mb-4">
+                    Hech qanday tarkibsiz bo'lgan HTML elementlari bo'sh elementlar deyiladi. <code>&lt;br&gt;</code> tegi satr oxirini belgilaydi. Ya'ni biz biror tag orqali matn yozsak va biz pastki qatordan yozishni davom ettiramizchi bo'lsak, shunchaki "enter" tugmasi bizga yordam bera olmaydi va <code>&lt;br&gt;</code> dan foydalanamiz.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Kod:</h4>
+                        <pre><code class="language-html">&lt;p&gt;Assalomu aleykum!&lt;br&gt;dasturlash.uz saytiga xush kelibsiz!&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Natija:</h4>
+                        <div class="p-4 bg-white text-gray-900 rounded">
+                            <p>Assalomu aleykum!<br>dasturlash.uz saytiga xush kelibsiz!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">Katta-kichik harflarni farqlash</h2>
+                
+                <p class="mb-6">
+                    HTML katta-kichik harflarni farq qiladi. Ya'ni biz biror tagni kichik emas balki katta harflarda yozib qo'yadigan bo'lsak, HTML buni tushunmaydi va hech qanday natijani chiqarmasligi mumkin. HTML taglaridan foydalanayotganingizda doimo kichik harflardan foydalaning! <code>&lt;P&gt;</code> va <code>&lt;p&gt;</code> bir-biriga teng emas, ular ikki xil tushuncha bo'lib, HTML dastlabki katta harflarda yozilgan <code>&lt;P&gt;</code> tagni tushunmaydi.
+                </p>
+                
+                <div class="bg-purple-900/30 border-l-4 border-purple-500 p-4 mt-8">
+                    <p class="font-medium text-purple-300">
+                        <i class="fas fa-lightbulb text-yellow-400 mr-2"></i> Maslahat: HTML kodlaringizda doimo kichik harflardan foydalaning va yopish teglarini unutmang!
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Navigation buttons at the bottom -->
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t border-gray-700">
+                <button onclick="window.location.href='#boshlangich'" class="flex items-center justify-center px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Oldingi dars
+                </button>
+                <button onclick="window.location.href='#atribut'" class="flex items-center justify-center px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                    Keyingi dars <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            
+            <!-- Test Button -->
+            <div class="mt-12 pt-6 border-t border-gray-700 text-center">
+                <button class="px-8 py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/30 flex items-center mx-auto group">
+                    <i class="fas fa-tasks mr-3 text-lg"></i>
+                    <span class="relative">
+                        Testni boshlash
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                    </span>
+                    <i class="fas fa-arrow-right ml-3 opacity-0 group-hover:opacity-100 group-hover:ml-4 transition-all duration-300"></i>
+                </button>
+                <p class="text-sm text-gray-400 mt-3">Ushbu dars bo'yicha bilimingizni sinab ko'ring</p>
+            </div>
+        </section>
+
+        <!-- 5-dars -->
+        <section id="atribut" class="mb-12 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-gray-700">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="text-sm font-medium text-blue-400 bg-blue-900/30 px-3 py-1 rounded-full">Dars 5</span>
+                    <h1 class="text-3xl font-bold text-white mt-2">HTML Atributlari</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.location.href='#element'" class="flex items-center px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Oldingi
+                    </button>
+                    <button onclick="window.location.href='#headerlar'" class="flex items-center px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors">
+                        Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="prose prose-invert max-w-none">
+                <p class="text-lg mb-6">
+                    HTML atributlari elementlarga qo'shimcha ma'lumot berish uchun ishlatiladi. Ular har doim bosh (ochuvchi) teglarda ko'rsatiladi va odatda nom=qiymat formati bo'ladi.
+                </p>
+                
+                <div class="bg-gray-700 p-4 rounded-lg mb-6">
+                    <pre class="whitespace-pre-wrap"><code>&lt;tag nomi="qiymat"&gt;Kontent&lt;/tag&gt;</code></pre>
+                </div>
+                
+                <h3 class="text-2xl font-bold mt-8 mb-4">Asosiy HTML atributlari:</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">1. href atributi</h4>
+                        <p>Havola manzilini belgilash uchun ishlatiladi:</p>
+                        <pre class="mt-2"><code class="language-html">&lt;a href="https://example.com"&gt;Saytga o'tish&lt;/a&gt;</code></pre>
+                    </div>
+                    
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">2. src atributi</h4>
+                        <p>Rasm yoki boshqa resurs manzilini belgilash uchun:</p>
+                        <pre class="mt-2"><code class="language-html">&lt;img src="rasm.jpg" alt="Tasvir"&gt;</code></pre>
+                    </div>
+                    
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">3. alt atributi</h4>
+                        <p>Rasm yuklanmagan taqdirda ko'rinadigan matn:</p>
+                        <pre class="mt-2"><code class="language-html">&lt;img src="rasm.jpg" alt="Tavsif"&gt;</code></pre>
+                    </div>
+                    
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">4. style atributi</h4>
+                        <p>Elementga uslub qo'shish uchun:</p>
+                        <pre class="mt-2"><code class="language-html">&lt;p style="color:red;"&gt;Qizil matin&lt;/p&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="bg-yellow-900/30 border-l-4 border-yellow-500 p-4 mb-6 rounded-r">
+                    <h4 class="font-bold text-yellow-300 mb-2"><i class="fas fa-lightbulb mr-2"></i>Muhim eslatma</h4>
+                    <p class="text-yellow-200">HTML atributlari har doim kichik harflarda yozilishi tavsiya etiladi. HTML5 da katta-kichik harflar farqi yo'q, legan standart kichik harflar hisoblanadi.</p>
+                </div>
+                
+                <h3 class="text-2xl font-bold mt-8 mb-4">Ko'proq misollar:</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Kod:</h4>
+                        <pre><code class="language-html">&lt;img src="rasm.jpg" alt="Tavsif" width="500" height="300"&gt;
+
+&lt;a href="https://example.com" target="_blank"&gt;
+    Saytga o'tish
+&lt;/a&gt;
+
+&lt;p title="Bu sarlavha"&gt;
+    Sichqonchani shu yerga olib keling
+&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Tushuntirish:</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><code>src</code> - rasm manzili</li>
+                            <li><code>alt</code> - alternativ matn</li>
+                            <li><code>width/height</code> - o'lchamlar</li>
+                            <li><code>target="_blank"</code> - yangi oynada ochish</li>
+                            <li><code>title</code> - sichqoncha bilan ustiga kelganda ko'rinadigan matn</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-900/30 border-l-4 border-blue-500 p-4 mb-6 rounded-r">
+                    <h4 class="font-bold text-blue-300 mb-2"><i class="fas fa-info-circle mr-2"></i>Qo'shimcha ma'lumot</h4>
+                    <p>Ba'zi atributlar qiymatsiz bo'lishi mumkin, masalan: <code>disabled</code>, <code>readonly</code>, <code>required</code> kabi. Ular mavjud bo'lishi yoki bo'lmasligi orqali ishlaydi.</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t border-gray-700">
+                <button onclick="window.location.href='#element'" class="flex items-center justify-center px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Oldingi dars
+                </button>
+                <button onclick="window.location.href='#headerlar'" class="flex items-center justify-center px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                    Keyingi dars <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            
+            <!-- Test Button -->
+            <div class="mt-12 pt-6 border-t border-gray-700 text-center">
+                <button class="px-8 py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/30 flex items-center mx-auto group">
+                    <i class="fas fa-tasks mr-3 text-lg"></i>
+                    <span class="relative">
+                        Testni boshlash
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                    </span>
+                    <i class="fas fa-arrow-right ml-3 opacity-0 group-hover:opacity-100 group-hover:ml-4 transition-all duration-300"></i>
+                </button>
+                <p class="text-sm text-gray-400 mt-3">Ushbu dars bo'yicha bilimingizni sinab ko'ring</p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Navigation Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all sections and navigation elements
+    const pageSections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.sidebar a');
+    const sectionLinks = Array.from(document.querySelectorAll('.sidebar a[data-section]'));
+    const sections = [];
+    
+    // Create an array of section IDs in order
+    sectionLinks.forEach(link => {
+        const sectionId = link.getAttribute('data-section');
+        if (sectionId && !sections.includes(sectionId)) {
+            sections.push(sectionId);
+        }
+    });
+    
+    // Function to highlight current section in navigation
+    function highlightNav() {
+        let current = '';
+        
+        pageSections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (window.scrollY >= (sectionTop - sectionHeight / 3)) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                if (href.substring(1) === current) {
+                    link.classList.add('bg-purple-600', 'text-white');
+                    link.classList.remove('hover:bg-gray-700');
+                } else {
+                    link.classList.remove('bg-purple-600', 'text-white');
+                    link.classList.add('hover:bg-gray-700');
+                }
+            }
+        });
+    }
+    
+    // Function to load section content
+    function loadSection(sectionId) {
+        // Hide all sections
+        pageSections.forEach(section => {
+            section.style.display = 'none';
+        });
+        
+        // Show the selected section
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.style.display = 'block';
+            
+            // Scroll to top of the section
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Update active state in navigation
+            updateNavigationButtons(sectionId);
+            
+            // Update URL
+            history.pushState({ section: sectionId }, '', '#' + sectionId);
+            
+            return true;
+        }
+        return false;
+    }
+    
+    // Function to update navigation buttons and active state
+    function updateNavigationButtons(currentSection) {
+        const currentIndex = sections.indexOf(currentSection);
+        const prevButton = document.getElementById('prev-lesson');
+        const nextButton = document.getElementById('next-lesson');
+        
+        // Update previous button
+        if (currentIndex > 0) {
+            const prevSection = sections[currentIndex - 1];
+            prevButton.onclick = function(e) {
+                e.preventDefault();
+                loadSection(prevSection);
+                updateNavigationButtons(prevSection);
+            };
+            prevButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            prevButton.disabled = false;
+        } else {
+            prevButton.classList.add('opacity-50', 'cursor-not-allowed');
+            prevButton.disabled = true;
+        }
+        
+        // Update next button
+        if (currentIndex < sections.length - 1) {
+            const nextSection = sections[currentIndex + 1];
+            nextButton.onclick = function(e) {
+                e.preventDefault();
+                loadSection(nextSection);
+                updateNavigationButtons(nextSection);
+            };
+            nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextButton.disabled = false;
+        } else {
+            nextButton.classList.add('opacity-50', 'cursor-not-allowed');
+            nextButton.disabled = true;
+        }
+        
+        // Update active state in sidebar
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            if (link.getAttribute('data-section') === currentSection) {
+                link.classList.add('bg-purple-600', 'text-white');
+                link.classList.remove('hover:bg-gray-700');
+                // Scroll to active link in sidebar
+                link.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                link.classList.remove('bg-purple-600', 'text-white');
+                link.classList.add('hover:bg-gray-700');
+            }
+        });
+    }
+    
+    // Handle section link clicks
+    function handleSectionClick(e) {
+        e.preventDefault();
+        const sectionId = this.getAttribute('data-section');
+        if (sectionId) {
+            loadSection(sectionId);
+            updateNavigationButtons(sectionId);
+        }
+    }
+    
+    // Add click event listeners to section links
+    sectionLinks.forEach(link => {
+        link.addEventListener('click', handleSectionClick);
+    });
+    
+    // Handle browser back/forward buttons
+    window.addEventListener('popstate', function(e) {
+        if (e.state && e.state.section) {
+            loadSection(e.state.section);
+            updateNavigationButtons(e.state.section);
+        } else if (window.location.hash) {
+            const sectionId = window.location.hash.substring(1);
+            if (sections.includes(sectionId)) {
+                loadSection(sectionId);
+                updateNavigationButtons(sectionId);
+            }
+        }
+    });
+    
+    // Initial load
+    if (window.location.hash) {
+        const sectionId = window.location.hash.substring(1);
+        if (sections.includes(sectionId)) {
+            loadSection(sectionId);
+            updateNavigationButtons(sectionId);
+        } else {
+            loadSection(sections[0]);
+        }
+    } else if (sections.length > 0) {
+        loadSection(sections[0]);
+        history.replaceState({ section: sections[0] }, '', '#' + sections[0]);
+    }
+    
+    // Highlight nav on scroll
+    window.addEventListener('scroll', highlightNav);
+    
+    // Initial highlight
+    highlightNav();
+    
+    // Initial load
+    if (window.location.hash) {
+        const sectionId = window.location.hash.substring(1);
+        if (sections.includes(sectionId)) {
+            loadSection(sectionId);
+            updateNavigationButtons(sectionId);
+        } else if (sections.length > 0) {
+            loadSection(sections[0]);
+            history.replaceState({ section: sections[0] }, '', '#' + sections[0]);
+        }
+    } else if (sections.length > 0) {
+        loadSection(sections[0]);
+        history.replaceState({ section: sections[0] }, '', '#' + sections[0]);
+    }
+});
+</script>
+        <!-- Test Container (initially hidden) -->
+        <div id="test-container" class="hidden">
+            <div class="max-w-4xl mx-auto">
+                <!-- Test Navigation -->
+                <div id="test-navigation" class="hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <button id="close-test" onclick="closeTest()" class="text-gray-400 hover:text-white">
+                            <i class="fas fa-arrow-left mr-2"></i> Darsga qaytish
+                        </button>
+                        <div class="text-sm text-gray-400" id="question-number">Savol 1/10</div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-8">
+                        <div id="progress-bar" class="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <!-- Test Content -->
+                <div class="bg-gray-800 rounded-xl p-6 shadow-xl">
+                    <h2 id="question" class="text-xl font-bold text-white mb-6"></h2>
+                    <div id="options" class="space-y-3">
+                        <!-- Options will be inserted here by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between mt-8">
+                    <button id="prev-btn" class="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-arrow-left mr-2"></i> Oldingisi
+                    </button>
+                    <button id="next-btn" class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                        Keyingisi <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add test scripts -->
+<script src="../js/tests.js"></script>
+<script src="../js/init-tests.js"></script>
+
+<!-- Make startTest function globally available -->
+<script>
+    // Make startTest function available globally
+    window.startTest = startTest;
+    
+    // Also add a global function to close the test
+    window.closeTest = function() {
+        document.getElementById('test-container').classList.add('hidden');
+        document.getElementById('test-navigation').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    };
+</script>
+
+</body>
+</html>

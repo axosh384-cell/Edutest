@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - O'rganish uchun eng qulay joy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/css/ai/chat.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#4F46E5',
+                        dark: '#1F2937',
+                        darker: '#111827',
+                        light: '#F9FAFB',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #8B5CF6;
+            --primary-light: #A78BFA;
+            --dark: #1F2937;
+            --darker: #111827;
+        }
+        
+        :root {
+            /* Dark theme (default) */
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #1a1f2e;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border-color: #374151;
+            --card-bg: rgba(31, 41, 55, 0.7);
+            --header-bg: rgba(17, 24, 39, 0.8);
+            --blob-opacity: 0.2;
+            --gradient-from: #8B5CF6;
+            --gradient-to: #4F46E5;
+        }
+        
+        [data-theme="light"] {
+            --bg-primary: #f9fafb;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --header-bg: rgba(249, 250, 251, 0.9);
+            --blob-opacity: 0.1;
+            --gradient-from: #7c3aed;
+            --gradient-to: #4f46e5;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+        
+        /* Light mode specific styles */
+        .light .card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .light .card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .light .gradient-text {
+            background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--gradient-from) 0%, var(--gradient-to) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #8B5CF6 0%, #4F46E5 100%);
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #8B5CF6 0%, #4F46E5 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .scroll-down {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1F2937;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #4B5563;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6B7280;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-gray-900 rounded-2xl w-full max-w-md overflow-hidden border border-gray-700">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-white">Hisobga Kirish</h3>
+                    <button id="close-login-modal" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Elektron pochta</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                                   placeholder="elektron-pochtangiz@example.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="password" class="block text-sm font-medium text-gray-300">Parol</label>
+                            <a href="#" class="text-sm text-purple-400 hover:text-purple-300">Parolni unutdingizmi?</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" id="password" name="password" required 
+                                   class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                                   placeholder="••••••••">
+                            <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-300" id="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-600 rounded bg-gray-700">
+                            <label for="remember-me" class="ml-2 block text-sm text-gray-300">Eslab qolish</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-300 transform hover:scale-[1.02]">
+                        Kirish
+                    </button>
+                    
+                    <div class="text-center text-sm text-gray-400 mt-4">
+                        Hisobingiz yo'qmi? 
+                        <a href="#" class="font-medium text-purple-400 hover:text-purple-300 ml-1">Ro'yxatdan o'tish</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-[var(--header-bg)] backdrop-blur-sm transition-colors duration-300 border-b border-[var(--border-color)]">
+        <div class="container mx-auto px-6 py-4">
+            <nav class="flex items-center justify-between">
+                <a href="#" class="flex items-center space-x-2 group" data-aos="fade-right">
+                    <div class="p-2 rounded-full gradient-bg transform group-hover:rotate-12 transition-transform duration-300">
+                        <i class="fas fa-book text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">EduPlatform</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">
+                        <i class="fas fa-house mr-2"></i>Bosh sahifa
+                    </a>
+                    <a href="#kurslar" class="nav-link text-gray-400 hover:text-white px-2 py-1 text-sm font-medium">
+                        <i class="fas fa-book-open mr-2"></i>Kurslar
+                    </a>
+                    <a href="#darslar" class="nav-link text-gray-400 hover:text-white px-2 py-1 text-sm font-medium">
+                        <i class="fas fa-graduation-cap mr-2"></i>Darslar
+                    </a>
+                    <a href="#biz-haqimizda" class="nav-link text-gray-400 hover:text-white px-2 py-1 text-sm font-medium">
+                        <i class="fas fa-info-circle mr-2"></i>Biz haqimizda
+                    </a>
+                    <a href="#bog'lanish" class="nav-link text-gray-400 hover:text-white px-2 py-1 text-sm font-medium">
+                        <i class="fas fa-phone-alt mr-2"></i>Bog'lanish
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Account Button - Visible on desktop -->
+                    <a href="#" id="account-button" class="hidden md:flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-sm font-medium transition-all duration-300 transform hover:scale-105">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Kirish</span>
+                    </a>
+                    
+                    <button id="theme-toggle" class="p-2 rounded-full bg-gray-800 hover:bg-gray-700 transition-colors duration-300 group relative overflow-hidden" title="Temani o'zgartirish">
+                        <i class="fas fa-sun text-yellow-400 transform transition-transform duration-500 group-hover:rotate-180"></i>
+                        <i class="fas fa-moon text-blue-300 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-300"></i>
+                    </button>
+                    
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-gray-300"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700">
+                    <i class="fas fa-house mr-2"></i>Bosh sahifa
+                </a>
+                <a href="#kurslar" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-book-open mr-2"></i>Kurslar
+                </a>
+                <a href="#darslar" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-graduation-cap mr-2"></i>Darslar
+                </a>
+                <a href="#biz-haqimizda" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-info-circle mr-2"></i>Biz haqimizda
+                </a>
+                <a href="#bog'lanish" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-phone-alt mr-2"></i>Bog'lanish
+                </a>
+                <!-- Mobile Account Button -->
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 transition-colors">
+                    <i class="fas fa-user-circle mr-2"></i>Kirish
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-32">
+        <!-- Animated Background Elements -->
+        <div class="blob w-64 h-64 bg-purple-500 top-20 -left-20"></div>
+        <div class="blob w-96 h-96 bg-indigo-500 bottom-20 -right-40"></div>
+        <div class="blob w-80 h-80 bg-blue-500 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center max-w-4xl mx-auto" data-aos="fade-up" data-aos-duration="1000">
+                <div class="inline-block mb-6 px-4 py-2 rounded-full bg-purple-900 bg-opacity-30 border border-purple-700 text-sm font-medium text-purple-300">
+                    <span class="mr-2">✨</span> Yangi kurslar qo'shildi!
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                    <span class="gradient-text">O'rganish</span> uchun eng qulay joy
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+                   <span class="text-purple-300 font-medium">interaktiv darslar</span> va <span class="text-indigo-300 font-medium">testlar</span> bilan bilimingizni oshiring
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-20">
+                    <a href="#kurslar" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-purple-500/30 transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <span>Kurslarni ko'rish</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#bog'lanish" class="px-8 py-4 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white font-medium rounded-lg transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-headset"></i>
+                        <span>Bog'lanish</span>
+                    </a>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full mt-12">
+                    <!-- Course Card -->
+                    <div class="card p-6 rounded-2xl text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-20 h-20 bg-purple-600 bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-5 transform transition-transform duration-300 group-hover:rotate-12">
+                            <i class="fas fa-book text-3xl text-purple-400"></i>
+                        </div>
+                        <h3 class="text-4xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">5+</h3>
+                        <p class="text-gray-400 font-medium">Kurslar</p>
+                        <div class="mt-3 h-1 w-10 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto rounded-full"></div>
+                    </div>
+
+                    <!-- Lessons Card -->
+                    <div class="card p-6 rounded-2xl text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-20 h-20 bg-purple-600 bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-5 transform transition-transform duration-300 group-hover:rotate-12">
+                            <i class="fas fa-graduation-cap text-3xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-4xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">55+</h3>
+                        <p class="text-gray-400 font-medium">Darslar</p>
+                        <div class="mt-3 h-1 w-10 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto rounded-full"></div>
+                    </div>
+
+                    <!-- Tests Card -->
+                    <div class="card p-6 rounded-2xl text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-20 h-20 bg-purple-600 bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-5 transform transition-transform duration-300 group-hover:rotate-12">
+                            <i class="fas fa-trophy text-3xl text-yellow-400"></i>
+                        </div>
+                        <h3 class="text-4xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-400">50+</h3>
+                        <p class="text-gray-400 font-medium">Testlar</p>
+                        <div class="mt-3 h-1 w-10 bg-gradient-to-r from-yellow-500 to-amber-500 mx-auto rounded-full"></div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <a href="#features" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-down text-gray-400 hover:text-white transition-colors">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+    </main>
+    
+    <!-- Modern Design Card Section -->
+    <section id="features" class="py-20 bg-gradient-to-br from-gray-900 to-gray-800 relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20">
+            <div class="absolute -top-40 -left-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+            <div class="absolute -top-20 -right-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-40 left-1/4 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Zamonaviy <span class="gradient-text">Dizayn</span></h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Eng yangi texnologiyalar va zamonaviy yondashuvlar bilan ta'lim oling</p>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl mx-auto bg-gray-800/80 backdrop-blur-md rounded-2xl overflow-hidden border border-gray-700/50 shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <!-- Left side - Features -->
+                    <div class="p-8 md:p-10">
+                        <div class="flex items-start space-x-4 mb-8" data-aos="fade-right" data-aos-delay="100">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 text-xl">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-1">Zamonaviy Interfeys</h3>
+                                <p class="text-gray-400">Foydalanuvchilar uchun qulay va zamonaviy interfeys</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 mb-8" data-aos="fade-right" data-aos-delay="200">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 text-xl">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-1">Qulay Mobil Interfeys</h3>
+                                <p class="text-gray-400">Barcha qurilmalarda muammosiz ishlaydi</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4" data-aos="fade-right" data-aos-delay="300">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center text-green-400 text-xl">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-1">Tezkor Ish Tezligi</h3>
+                                <p class="text-gray-400">Optimallashtirilgan kod va tez yuklanuvchi sahifalar</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10" data-aos="fade-up" data-aos-delay="400">
+                            <a href="#kurslar" class="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center space-x-2">
+                                <span>Kurslarni Ko'rish</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Right side - Image/Illustration -->
+                    <div class="hidden md:block relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-blue-500/10"></div>
+                        <div class="relative h-full flex items-center justify-center p-8">
+                            <div class="relative z-10 text-center" data-aos="zoom-in" data-aos-delay="200">
+                                <div class="w-48 h-48 mx-auto bg-gradient-to-br from-purple-600/20 to-blue-600/20 rounded-2xl backdrop-blur-sm border border-white/10 flex items-center justify-center mb-6">
+                                    <i class="fas fa-laptop-code text-6xl text-white opacity-80"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Zamonaviy Ta'lim</h3>
+                                <p class="text-gray-300 max-w-xs mx-auto">Eng yangi texnologiyalar va usullar bilan ta'lim oling</p>
+                            </div>
+                            
+                            <!-- Floating elements -->
+                            <div class="absolute top-8 left-8 w-6 h-6 rounded-full bg-purple-500/30 animate-float"></div>
+                            <div class="absolute bottom-12 right-8 w-4 h-4 rounded-full bg-blue-500/30 animate-float animation-delay-2000"></div>
+                            <div class="absolute top-1/3 right-12 w-3 h-3 rounded-full bg-white/20 animate-float animation-delay-3000"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mavjud Kurslar Section -->
+    <section id="kurslar" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 w-full">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Mavjud <span class="gradient-text">Kurslar</span></h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Quyidagi kurslardan birini tanlang va o'qishni boshlang</p>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- HTML Course -->
+                <a href="lessons/html_1_new.html"><div class="course-card group" style="cursor: pointer;">
+                    <div class="card h-full p-6 rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="flex items-center mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-orange-500 bg-opacity-10 flex items-center justify-center text-orange-400 mr-4">
+                                <i class="fab fa-html5 text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">HTML5 Asoslari</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Veb-sahifalar yaratishning asosiy tushunchalari va amaliyotlari</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-book-open mr-2"></i>
+                                <span>12 ta dars</span>
+                            </div>
+                            <span class="text-sm font-medium text-purple-400 group-hover:text-purple-300 transition-colors">
+                                O'rganishni boshlash <i class="fas fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+                <!-- CSS Course -->
+                <div class="course-card group w-full" data-course="css">
+                    <div class="card h-full p-6 rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-2 w-full">
+                        <div class="flex items-center mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-blue-500 bg-opacity-10 flex items-center justify-center text-blue-400 mr-4">
+                                <i class="fab fa-css3-alt text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">CSS3 va Stil</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Zamonaviy veb-dizayn va animatsiyalar yaratish</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-book-open mr-2"></i>
+                                <span>15 ta dars</span>
+                            </div>
+                            <span class="text-sm font-medium text-purple-400 group-hover:text-purple-300 transition-colors">
+                                O'rganishni boshlash <i class="fas fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JavaScript Course -->
+                <div class="course-card group w-full" data-course="javascript">
+                    <div class="card h-full p-6 rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-2 w-full">
+                        <div class="flex items-center mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-yellow-500 bg-opacity-10 flex items-center justify-center text-yellow-400 mr-4">
+                                <i class="fab fa-js text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">JavaScript</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Veb-ilovalar yaratish uchun dasturlash asoslari</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-book-open mr-2"></i>
+                                <span>20 ta dars</span>
+                            </div>
+                            <span class="text-sm font-medium text-purple-400 group-hover:text-purple-300 transition-colors">
+                                O'rganishni boshlash <i class="fas fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tailwind CSS Course -->
+                <div class="course-card group" data-course="tailwind">
+                    <div class="card h-full p-6 rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="flex items-center mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-cyan-500 bg-opacity-10 flex items-center justify-center text-cyan-400 mr-4">
+                                <i class="fab fa-css3-alt text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Tailwind CSS</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Zamonaviy va tezkor veb-dizayn yaratish uchun utility-first CSS freymvorki</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-book-open mr-2"></i>
+                                <span>18 ta dars</span>
+                            </div>
+                            <span class="text-sm font-medium text-purple-400 group-hover:text-purple-300 transition-colors">
+                                O'rganishni boshlash <i class="fas fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ekologiya Course -->
+                <div class="course-card group" data-course="ecology">
+                    <div class="card h-full p-6 rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="flex items-center mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-green-500 bg-opacity-10 flex items-center justify-center text-green-400 mr-4">
+                                <i class="fas fa-leaf text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Ekologiya</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Atrof-muhit va tabiatni muhofaza qilish asoslari</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-book-open mr-2"></i>
+                                <span>10 ta dars</span>
+                            </div>
+                            <span class="text-sm font-medium text-purple-400 group-hover:text-purple-300 transition-colors">
+                                O'rganishni boshlash <i class="fas fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fizika Course -->
+                <div class="course-card group w-full" data-course="physics">
+                    <div class="card h-full p-6 rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-2 w-full">
+                        <div class="flex items-center mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-red-500 bg-opacity-10 flex items-center justify-center text-red-400 mr-4">
+                                <i class="fas fa-atom text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Fizika</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Tabiat qonuniyatlari va ularning amaliy qo'llanilishi</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-book-open mr-2"></i>
+                                <span>18 ta dars</span>
+                            </div>
+                            <span class="text-sm font-medium text-purple-400 group-hover:text-purple-300 transition-colors">
+                                O'rganishni boshlash <i class="fas fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yangi Kurs -->
+                <div class="course-card group opacity-50">
+                    <div class="card h-full p-6 rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-2 border-2 border-dashed border-gray-700 flex flex-col items-center justify-center text-center">
+                        <div class="w-14 h-14 rounded-full bg-gray-800 flex items-center justify-center text-gray-600 mb-4">
+                            <i class="fas fa-plus text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-medium text-gray-500">Yangi kurslar tez orada</h3>
+                        <p class="text-sm text-gray-600 mt-2">Biz doimiy ravishda yangi kurslar qo'shib boramiz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Darslar Modal -->
+    <div id="lessons-modal" class="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4 opacity-0 invisible transition-all duration-300">
+        <div class="bg-gray-900 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+            <div class="p-6 border-b border-gray-800 flex justify-between items-center">
+                <h3 class="text-2xl font-bold" id="course-title">Kurs Nomi</h3>
+                <button id="close-lessons" class="text-gray-400 hover:text-white p-2 rounded-full hover:bg-gray-800">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto" id="lessons-container">
+                <!-- Lessons will be loaded here -->
+                <div class="text-center py-10">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500 mx-auto"></div>
+                    <p class="mt-4 text-gray-400">Yuklanmoqda...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Test Modal -->
+    <div id="test-modal" class="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4 opacity-0 invisible transition-all duration-300">
+        <div class="bg-gray-900 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
+            <div class="p-6 border-b border-gray-800 flex justify-between items-center">
+                <div>
+                    <h3 class="text-xl font-bold" id="test-title">Test</h3>
+                    <p class="text-sm text-gray-400" id="test-lesson">Dars #1: Kirish</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="px-3 py-1 bg-gray-800 text-sm rounded-full text-gray-300" id="test-timer">00:00</span>
+                    <button id="close-test" class="text-gray-400 hover:text-white p-2 rounded-full hover:bg-gray-800">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 overflow-y-auto" id="test-container">
+                <!-- Test questions will be loaded here -->
+                <div class="text-center py-10">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500 mx-auto"></div>
+                    <p class="mt-4 text-gray-400">Test yuklanmoqda...</p>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-800 flex justify-between items-center">
+                <button id="prev-question" class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <i class="fas fa-arrow-left mr-2"></i> Oldingi
+                </button>
+                <div class="flex space-x-2">
+                    <span id="question-counter">1/10</span>
+                </div>
+                <button id="next-question" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                    Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-[var(--gradient-from)] to-[var(--gradient-to)] transition-colors duration-300">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto" data-aos="zoom-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Hoziroq ro'yxatdan o'ting va bilimlaringizni yanada oshiring!</h2>
+                <p class="text-xl text-purple-100 mb-8">Birinchi dars bepul. Hech qanday kredit karta ma'lumotlari talab qilinmaydi.</p>
+                <button id="cta-login-button" class="inline-block px-8 py-4 bg-white text-purple-900 font-bold rounded-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600">
+                    Ro'yxatdan o'tish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AOS Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+        
+        // Animate numbers in stats
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = value + '+';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Start animations when stats are in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const value = parseInt(target.getAttribute('data-value'));
+                    const id = target.id;
+                    animateValue(id, 0, value, 2000);
+                    observer.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        // Load AI Chat Assistant
+        const aiChatScript = document.createElement('script');
+        aiChatScript.src = 'assets/js/ai/chat.js';
+        aiChatScript.defer = true;
+        document.body.appendChild(aiChatScript);
+        
+        document.querySelectorAll('.stat-number').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Login Modal Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginModal = document.getElementById('login-modal');
+            const loginButtons = document.querySelectorAll('#account-button, .mobile-login-button, #cta-login-button');
+            const closeButton = document.getElementById('close-login-modal');
+            const togglePassword = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('password');
+            const loginForm = document.getElementById('login-form');
+
+            // Show modal when login button is clicked
+            loginButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    loginModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+                });
+            });
+
+            // Close modal when close button is clicked
+            closeButton.addEventListener('click', function() {
+                loginModal.classList.add('hidden');
+                document.body.style.overflow = ''; // Re-enable scrolling
+            });
+
+            // Close modal when clicking outside the modal content
+            loginModal.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.classList.add('hidden');
+                    document.body.style.overflow = ''; // Re-enable scrolling
+                }
+            });
+
+            // Toggle password visibility
+            if (togglePassword) {
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    this.querySelector('i').classList.toggle('fa-eye');
+                    this.querySelector('i').classList.toggle('fa-eye-slash');
+                });
+            }
+
+            // Handle form submission
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Here you would typically handle the login logic
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    const rememberMe = document.getElementById('remember-me').checked;
+                    
+                    console.log('Login attempt with:', { email, rememberMe });
+                    // Add your authentication logic here
+                    
+                    // For demo purposes, just close the modal after a short delay
+                    setTimeout(() => {
+                        loginModal.classList.add('hidden');
+                        document.body.style.overflow = ''; // Re-enable scrolling
+                        // Show success message or redirect
+                        alert('Muvaffaqiyatli kirdingiz!');
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+    
+    <style>
+        /* Animation for modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        #login-modal > div {
+            animation: modalFadeIn 0.3s ease-out forwards;
+        }
+        
+        /* Smooth transition for modal background */
+        #login-modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        #login-modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</body>
+</html>

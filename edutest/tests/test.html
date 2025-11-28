@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test | Dasturlash.uz</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="text-purple-400 hover:text-purple-300 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Orqaga
+                </a>
+                <div class="text-center">
+                    <h1 id="test-title" class="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                        Test
+                    </h1>
+                    <div id="question-number" class="text-sm text-gray-400 mt-1">Savol 1/10</div>
+                </div>
+                <div class="w-20"></div> <!-- For balance -->
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-700 rounded-full h-2 mt-4">
+                <div id="progress-bar" class="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Test Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="test-container">
+            <h2 id="question" class="question-text"></h2>
+            <ul id="options" class="options-list">
+                <!-- Options will be inserted here by JavaScript -->
+            </ul>
+            
+            <div class="nav-buttons">
+                <button id="prev-btn" class="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i class="fas fa-arrow-left mr-2"></i> Oldingisi
+                </button>
+                <button id="next-btn" class="px-6 py-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white rounded-lg transition-colors">
+                    Keyingisi <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-gray-500">
+            <p>© 2025 Dasturlash.uz - Barcha huquqlar himoyalangan</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

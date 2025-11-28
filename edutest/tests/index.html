@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Testlari | Dasturlash.uz</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- AI Chat Styles -->
+    <link rel="stylesheet" href="../assets/css/ai/chat.css">
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <a href="../index.html" class="text-2xl font-bold text-purple-400 hover:text-purple-300 transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Bosh sahifa
+                    </a>
+                </div>
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                    HTML Testlari
+                </h1>
+                <div class="w-8"></div> <!-- For balance -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Test Categories -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Test Card 1 -->
+            <div class="bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-code text-2xl text-purple-400"></i>
+                    </div>
+                    <h2 class="text-xl font-bold">HTML Asoslari</h2>
+                </div>
+                <p class="text-gray-400 mb-4">HTML asoslari bo'yicha 10 ta savoldan iborat test</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">10 ta savol</span>
+                    <a href="test.html?category=html-basics" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                        Testni boshlash <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Test Card 2 -->
+            <div class="bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-edit text-2xl text-blue-400"></i>
+                    </div>
+                    <h2 class="text-xl font-bold">HTML Tahrirlovchilar</h2>
+                </div>
+                <p class="text-gray-400 mb-4">HTML tahrirlovchi dasturlar haqida test</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">10 ta savol</span>
+                    <a href="test.html?category=html-editors" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
+                        Testni boshlash <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Add more test categories as needed -->
+            <div class="bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-colors opacity-50">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-gray-600/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-lock text-2xl text-gray-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-500">Keyingi testlar</h2>
+                </div>
+                <p class="text-gray-600 mb-4">Tez orada qo'shiladi</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Yaqinda</span>
+                    <button disabled class="px-4 py-2 bg-gray-700 text-gray-500 rounded-lg cursor-not-allowed">
+                        Tez orada <i class="fas fa-lock ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-gray-500">
+            <p>© 2025 Dasturlash.uz - Barcha huquqlar himoyalangan</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <!-- AI Chat Script -->
+    <script src="../assets/js/ai/chat.js"></script>
+    <script>
+        // Initialize AI Chat when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make sure chat is properly initialized
+            setTimeout(() => {
+                const chatContainer = document.getElementById('aiChatContainer');
+                if (chatContainer) {
+                    chatContainer.style.display = 'flex';
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

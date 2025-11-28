@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Asoslari - Dars 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .example {
+            border: 1px solid #4a5568;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            background-color: #2d3748;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 p-6">
+    <div class="max-w-4xl mx-auto">
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between mb-8 bg-gray-800 p-4 rounded-lg">
+            <a href="html_1_new.html" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Oldingi dars
+            </a>
+            <a href="html_element.html" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center">
+                Keyingi dars <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <!-- Lesson Content -->
+        <div class="bg-gray-800 rounded-lg p-6 shadow-lg">
+            <h1 class="text-3xl font-bold text-white mb-6">HTML Asoslari</h1>
+            <p class="mb-4">Ushbu darsda biz ba'zi asosiy HTML misollarini ko'rsatamiz. Agar siz hali o'rganmagan teglardan foydalansak, tashvishlanmang, ularni ham birgalikda o'rganamiz.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-400">HTML hujjatlari</h2>
+            <p class="mb-4">Barcha HTML hujjatlari hujjat turi yozish bilan boshlanishi kerak: <code class="bg-gray-700 px-2 py-1 rounded">&lt;!DOCTYPE html&gt;</code>.</p>
+            <p class="mb-4">HTML - hujjatning o'zi <code class="bg-gray-700 px-2 py-1 rounded">&lt;html&gt;</code> bilan boshlanadi va <code class="bg-gray-700 px-2 py-1 rounded">&lt;/html&gt;</code> bilan tugaydi.</p>
+            <p class="mb-6">HTML hujjatining ko'rinadigan qismi <code class="bg-gray-700 px-2 py-1 rounded">&lt;body&gt;</code> va <code class="bg-gray-700 px-2 py-1 rounded">&lt;/body&gt;</code> teglari orasida joylashgan.</p>
+
+            <h3 class="text-xl font-semibold mt-6 mb-3 text-green-400">Namuna</h3>
+            <div class="code-block">
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;h1&gt;Mening birinchi sarlavham&lt;/h1&gt;
+    &lt;p&gt;Mening birinchi paragrafim.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-400">HTML sarlavhalari</h2>
+            <p class="mb-4">HTML sarlavhalari <code class="bg-gray-700 px-2 py-1 rounded">&lt;h1&gt;</code> dan <code class="bg-gray-700 px-2 py-1 rounded">&lt;h6&gt;</code> gacha bo'lgan teglar bilan yaratiladi.</p>
+            
+            <div class="example">
+                <h1>Birinchi darajali sarlavha</h1>
+                <h2>Ikkinchi darajali sarlavha</h2>
+                <h3>Uchinchi darajali sarlavha</h3>
+                <h4>To'rtinchi darajali sarlavha</h4>
+                <h5>Beshinchi darajali sarlavha</h5>
+                <h6>Oltinchi darajali sarlavha</h6>
+            </div>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-400">HTML paragraflari</h2>
+            <p class="mb-4">Paragraflar <code class="bg-gray-700 px-2 py-1 rounded">&lt;p&gt;</code> tegi orqali yaratiladi.</p>
+            
+            <div class="example">
+                <p>Bu birinchi paragraf.</p>
+                <p>Bu ikkinchi paragraf.</p>
+            </div>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-400">HTML havolalari</h2>
+            <p class="mb-4">Havolalar <code class="bg-gray-700 px-2 py-1 rounded">&lt;a&gt;</code> tegi orqali yaratiladi. <code class="bg-gray-700 px-2 py-1 rounded">href</code> atributi havola manzilini ko'rsatadi.</p>
+            
+            <div class="example">
+                <a href="https://www.dasturlash.uz" class="text-blue-400 hover:underline">Dasturlash.uz saytiga o'tish</a>
+            </div>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-400">HTML rasmlari</h2>
+            <p class="mb-4">Rasmlar <code class="bg-gray-700 px-2 py-1 rounded">&lt;img&gt;</code> tegi orqali qo'shiladi. Kerakli atributlar:</p>
+            <ul class="list-disc pl-6 mb-4">
+                <li class="mb-2"><code class="bg-gray-700 px-2 py-1 rounded">src</code> - rasm manbai (URL yoki fayl yo'li)</li>
+                <li class="mb-2"><code class="bg-gray-700 px-2 py-1 rounded">alt</code> - rasm yuklanmagan taqdirda ko'rsatiladigan matn</li>
+                <li class="mb-2"><code class="bg-gray-700 px-2 py-1 rounded">width</code> - rasmning kengligi</li>
+                <li><code class="bg-gray-700 px-2 py-1 rounded">height</code> - rasmning balandligi</li>
+            </ul>
+            
+            <div class="example">
+                <img src="https://picsum.photos/id/237/300/200" alt="Qora it rasmi" class="rounded-lg">
+                <p class="text-sm text-gray-400 mt-2">Yuqoridagi rasm tasodifiy generatsiya qilingan</p>
+            </div>
+
+            <div class="mt-8 p-4 bg-yellow-900/30 rounded-lg">
+                <h3 class="text-xl font-semibold text-yellow-400 mb-2">Foydali maslahat</h3>
+                <p>Veb-sahifaning HTML kodini ko'rish uchun brauzeringizda quyidagilardan birini bosing:</p>
+                <ul class="list-disc pl-6 mt-2">
+                    <li>F12 tugmasini bosing</li>
+                    <li>Yoki o'ng tugma > "Tekshirish" (Inspect)</li>
+                    <li>Yoki Ctrl + Shift + I tugmalarini bosing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling to all anchor links
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#') {  // Only prevent default for anchor links, not navigation
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
